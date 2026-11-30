@@ -1,0 +1,31 @@
+repos:
+  # Ready-made checks from the pre-commit project
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace      # removes spaces at the end of lines
+      - id: end-of-file-fixer        # every file ends with exactly one newline
+      - id: check-yaml               # YAML files are valid
+      - id: check-toml               # pyproject.toml is valid
+      - id: check-added-large-files  # blocks accidentally committing huge files (PDFs, databases)
+      - id: detect-private-key       # blocks committing private key files
+
+  # Our own tools, run from our project's .venv
+  - repo: local
+    hooks:
+      - id: ruff-format
+        name: ruff format
+        entry: poetry run ruff format
+        language: system
+        types: [python]
+      - id: ruff-check
+        name: ruff check
+        entry: poetry run ruff check --fix
+        language: system
+        types: [python]
+      - id: mypy
+        name: mypy
+        entry: poetry run mypy
+        language: system
+        types: [python]
+        pass_filenames: false

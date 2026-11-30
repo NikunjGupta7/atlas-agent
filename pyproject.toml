@@ -19,3 +19,49 @@ packages = [{include = "atlas", from = "src"}]
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]
 build-backend = "poetry.core.masonry.api"
+
+[dependency-groups]
+dev = [
+    "ruff (>=0.17.6,<0.18.0)",
+    "mypy (>=2.4.1,<3.0.0)",
+    "pytest (>=9.2.0,<10.0.0)",
+    "pre-commit (>=4.7.0,<5.0.0)",
+    "poethepoet (>=0.49.0,<0.50.0)"
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+src = ["src","tests"]
+
+[tool.ruff.lint]
+select = [
+    "E", "W",   # pycodestyle: basic style errors and warnings
+    "F",        # pyflakes: unused imports, undefined names (real bugs)
+    "I",        # isort: sorted, grouped imports
+    "UP",       # pyupgrade: use modern Python 3.13 syntax
+    "B",        # bugbear: common bug patterns
+    "SIM",      # simplify: replace overly complex code with simpler forms
+    "N",        # pep8-naming: snake_case functions, PascalCase classes
+    "RUF",      # ruff's own rules
+]
+
+[tool.ruff.format]
+quote-style = "double"
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+files = ["src", "tests"]
+warn_unused_configs = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra -q"
+
+[tool.poe.tasks]
+fmt       = { cmd = "ruff format .",  help = "Format code" }
+lint      = { cmd = "ruff check .",   help = "Lint code" }
+typecheck = { cmd = "mypy",           help = "Type-check code" }
+test      = { cmd = "pytest",         help = "Run tests" }
+check     = { sequence = ["fmt", "lint", "typecheck", "test"], help = "Run all checks" }

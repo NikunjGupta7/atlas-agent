@@ -15,6 +15,8 @@ class Settings(BaseSettings):
 
     openai_api_key: SecretStr
     tavily_api_key: SecretStr
+    chat_model: str = "gpt-5.4-mini"
+    embedding_model: str = "text-embedding-3-small"
 
     log_level: str = "INFO"
 

@@ -73,3 +73,4 @@ typecheck = { cmd = "mypy",           help = "Type-check code" }
 test      = { cmd = "pytest",         help = "Run tests" }
 check     = { sequence = ["fmt", "lint", "typecheck", "test"], help = "Run all checks" }
 chat      = { cmd = "python -m atlas.chat" , help = "Ask Atlas one question" }
+graph     = { cmd = "python -m atlas.run_graph", help = "Run the Atlas graph once" }

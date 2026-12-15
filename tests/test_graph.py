@@ -17,7 +17,7 @@ def test_chatbot_node_returns_only_the_new_message() -> None:
 
 def test_graph_appends_answer_to_conversation() -> None:
     fake = GenericFakeChatModel(messages=iter([AIMessage("Paris")]))
-    graph = build_graph(fake)
+    graph = build_graph(fake, tools=[])
 
     result = graph.invoke({"messages": [HumanMessage("Capital of France?")]})
 

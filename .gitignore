@@ -13,7 +13,7 @@ build/
 dist/
 *.egg-info/
 
-# Tool caches (they arrive on Day 2)
+# Tool caches
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
@@ -22,6 +22,7 @@ htmlcov/
 
 # Local data Atlas will create later
 *.sqlite
+*.sqlite-*
 *.db
 chroma/
 data/uploads/

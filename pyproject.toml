@@ -13,7 +13,8 @@ dependencies = [
     "langchain-tavily (>=0.2.18,<0.3.0)",
     "pydantic-settings (>=2.16.4,<3.0.0)",
     "tzdata (>=2026.6,<2027.0)",
-    "langgraph-checkpoint-sqlite (>=3.2.0,<4.0.0)"
+    "langgraph-checkpoint-sqlite (>=3.2.0,<4.0.0)",
+    "streamlit (>=1.68.0,<2.0.0)"
 ]
 
 [tool.poetry]
@@ -78,3 +79,4 @@ chat      = { cmd = "python -m atlas.chat" , help = "Ask Atlas one question" }
 graph     = { cmd = "python -m atlas.run_graph", help = "Run the Atlas graph once" }
 atlas     = { cmd = "python -m atlas.cli", help = "Chat with Atlas in the terminal" }
 history   = { cmd = "python -m atlas.history", help = "Show a thread's checkpoint history" }
+ui        = { cmd = "streamlit run src/atlas/app.py", help = "Chat with Atlas in the browser" }

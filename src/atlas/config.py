@@ -1,6 +1,7 @@
 from functools import lru_cache
 from pathlib import Path
 
+from dotenv import load_dotenv
 from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -26,4 +27,5 @@ class Settings(BaseSettings):
 @lru_cache
 def get_settings() -> Settings:
     """Create Settings once and reuse the same object everywhere."""
+    load_dotenv()  # copy .env into os.environ, so libraries like LangSmith can see it
     return Settings()

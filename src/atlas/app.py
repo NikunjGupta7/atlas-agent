@@ -49,7 +49,19 @@ def get_title_model() -> BaseChatModel:
 
 
 def config_for(thread_id: str) -> RunnableConfig:
-    return {"configurable": {"thread_id": thread_id}, "recursion_limit": 12}
+    """Settings for one graph run: memory (thread_id), a step limit, and trace labels."""
+    return {
+        "configurable": {"thread_id": thread_id},
+        "recursion_limit": 12,
+        "run_name": "Atlas turn",
+        "tags": ["ui"],
+        "metadata": {"thread_id": thread_id},
+    }
+
+
+def title_config(thread_id: str) -> RunnableConfig:
+    """Trace labels for the title call, so its trace joins the same thread in LangSmith."""
+    return {"run_name": "Title", "tags": ["ui", "title"], "metadata": {"thread_id": thread_id}}
 
 
 def current_thread_id() -> str:
@@ -186,7 +198,8 @@ def main() -> None:
         store.add_message(thread_id, reply)
 
         if store.title(thread_id) == NEW_CHAT_TITLE:
-            store.set_title(thread_id, make_title(get_title_model(), question, reply.content))
+            title = make_title(get_title_model(), question, reply.content, title_config(thread_id))
+            store.set_title(thread_id, title)
         st.rerun()  # redraw from the store so the sidebar and history are up to date
 
 

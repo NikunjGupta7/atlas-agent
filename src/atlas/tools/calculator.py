@@ -40,7 +40,9 @@ def calculator(expression: str) -> str:
     """Evaluate an arithmetic expression exactly.
 
     Use this for any maths instead of working it out yourself. Supports
-    + - * / // % ** and brackets. No variables, units or functions.
+    + - * / // ** and brackets. No variables, units or functions.
+    % means remainder (modulo), not percent: write percentages as decimals,
+    e.g. 18% of 2450 is "2450 * 0.18".
 
     Args:
         expression: The expression to evaluate, e.g. "(1500 * 0.18) / 12".

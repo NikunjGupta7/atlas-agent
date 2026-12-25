@@ -29,9 +29,14 @@ def main() -> None:
     settings = get_settings()
     setup_logging(settings.log_level)
     graph = build_graph(checkpointer=get_checkpointer(settings.checkpoint_db))
-
     thread_id = sys.argv[1] if len(sys.argv) > 1 else uuid.uuid4().hex[:8]
-    config: RunnableConfig = {"configurable": {"thread_id": thread_id}, "recursion_limit": 12}
+    config: RunnableConfig = {
+        "configurable": {"thread_id": thread_id},
+        "recursion_limit": 12,
+        "run_name": "Atlas turn",
+        "tags": ["cli"],
+        "metadata": {"thread_id": thread_id},
+    }
     saved = graph.get_state(config).values.get("messages", [])
     print(f"Atlas (thread {thread_id}, {len(saved)} saved messages). Type 'exit' to quit.")
 
